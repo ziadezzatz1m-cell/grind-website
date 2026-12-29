@@ -99,12 +99,17 @@ const brands = $("brandsTrack");
 // Floating button on phones: after the hero, hidden while the form is on screen
 const floatCta = $("floatCta");
 let applyInView = false;
-const toggleFloat = () => floatCta.classList.toggle("show", !applyInView && window.scrollY > 500);
+let joinInView = false; // the closing section has its own button
+const toggleFloat = () => floatCta.classList.toggle("show", !applyInView && !joinInView && window.scrollY > 500);
 new IntersectionObserver((e) => {
   applyInView = e[0].isIntersecting;
   toggleFloat();
   if (applyInView) pixel("track", "ViewContent", { content_name: "apply_form" });
 }).observe($("apply"));
+new IntersectionObserver((e) => {
+  joinInView = e[0].isIntersecting;
+  toggleFloat();
+}).observe($("join"));
 window.addEventListener("scroll", toggleFloat, { passive: true });
 
 
@@ -269,4 +274,14 @@ $("popupForm").addEventListener("submit", (e) => {
   addEventListener("scroll", () => scrollY > innerHeight && engage(), { passive: true });
   setTimeout(() => document.visibilityState === "visible" && engage(), 20000);
   document.querySelectorAll("[data-cta]").forEach((a) => a.addEventListener("click", engage));
+})();
+
+// The shark video is heavy: fetch it only when the visitor gets close to it
+(() => {
+  const clip = document.querySelector(".ocean-video");
+  new IntersectionObserver((entries) => {
+    if (!entries[0].isIntersecting) return clip.pause();
+    if (!clip.src) clip.src = clip.dataset.src;
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) clip.play().catch(() => {});
+  }, { rootMargin: "400px 0px" }).observe(clip);
 })();
