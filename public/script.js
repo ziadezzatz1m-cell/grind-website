@@ -279,9 +279,16 @@ $("popupForm").addEventListener("submit", (e) => {
 // The shark video is heavy: fetch it only when the visitor gets close to it
 (() => {
   const clip = document.querySelector(".ocean-video");
+  clip.muted = true; // required for autoplay
+  let near = false;
+  const play = () => near && clip.paused && clip.play().catch(() => {});
   new IntersectionObserver((entries) => {
-    if (!entries[0].isIntersecting) return clip.pause();
+    near = entries[0].isIntersecting;
+    if (!near) return clip.pause();
     if (!clip.src) clip.src = clip.dataset.src;
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) clip.play().catch(() => {});
+    play();
   }, { rootMargin: "400px 0px" }).observe(clip);
+  // Phones that block autoplay (battery saver) allow it after the first touch
+  ["touchstart", "click"].forEach((ev) => addEventListener(ev, play, { passive: true }));
+  document.addEventListener("visibilitychange", () => !document.hidden && play());
 })();

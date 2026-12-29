@@ -13,7 +13,17 @@ http
     if (!file.startsWith(root)) return res.writeHead(403).end();
     fs.readFile(file, (err, data) => {
       if (err) return res.writeHead(404).end("Not found");
-      res.writeHead(200, { "Content-Type": types[path.extname(file)] || "application/octet-stream" });
+      const headers = { "Content-Type": types[path.extname(file)] || "application/octet-stream", "Accept-Ranges": "bytes", "Content-Length": data.length };
+      // Videos are requested in pieces; without this the browser stops playing them
+      const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || "");
+      if (range && (range[1] || range[2])) {
+        const start = range[1] ? Number(range[1]) : Math.max(0, data.length - Number(range[2]));
+        const end = range[1] && range[2] ? Math.min(Number(range[2]), data.length - 1) : data.length - 1;
+        if (start > end) return res.writeHead(416, { "Content-Range": `bytes */${data.length}` }).end();
+        res.writeHead(206, { ...headers, "Content-Length": end - start + 1, "Content-Range": `bytes ${start}-${end}/${data.length}` });
+        return res.end(data.subarray(start, end + 1));
+      }
+      res.writeHead(200, headers);
       res.end(data);
     });
   })
