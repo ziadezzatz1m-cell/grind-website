@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#efefed" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <title>Privacy policy — Grind</title>
+</head>
+<body>
+  <main class="container narrow doc">
+    <div data-l="en">
+    <a href="/" class="logo" dir="ltr">GRIND<span>.</span></a>
+    <h1>Privacy policy</h1>
+    <h2>What we collect</h2>
+    <p>What you type in the application form (name, WhatsApp number, brand, store link, niche, sales range and problem), your email if you leave it, booking details, and information about the ad that brought you here.</p>
+    <h2>What we use it for</h2>
+    <p>To prepare for the call, contact you about your request, measure how our ads perform, and count visits to this page using a random ID stored in your browser. We don’t sell your data.</p>
+    <h2>Who processes it with us</h2>
+    <p>Booking is handled by Calendly. We may use measurement tools from Meta, Google and Microsoft Clarity, which use cookies.</p>
+    <h2>Your rights</h2>
+    <p>You can ask to see, correct or delete your data at any time by messaging the Grind team.</p>
+    </div>
+    <div data-l="ar" hidden>
+    <a href="/" class="logo" dir="ltr">GRIND<span>.</span></a>
+    <h1>سياسة الخصوصية</h1>
+    <h2>بنجمع إيه</h2>
+    <p>البيانات اللي بتكتبها في فورم التقديم (الاسم، رقم الواتساب، البراند، لينك المتجر، المجال، حجم المبيعات، والمشكلة)، والإيميل لو سبته، وبيانات الحجز، ومعلومات عن الإعلان اللي جيت منه.</p>
+    <h2>بنستخدمها في إيه</h2>
+    <p>عشان نحضّر للمكالمة، ونتواصل معاك بخصوص طلبك، ونقيس أداء إعلاناتنا، ونعد زيارات الصفحة برقم عشوائي متخزن على متصفحك. مش بنبيع بياناتك.</p>
+    <h2>مين بيعالجها معانا</h2>
+    <p>الحجز بيتم عن طريق Calendly. وممكن نستخدم أدوات قياس من Meta وGoogle وMicrosoft Clarity، ودي بتستخدم الكوكيز.</p>
+    <h2>حقوقك</h2>
+    <p>تقدر تطلب تعرف بياناتك أو تعدلها أو تمسحها في أي وقت، برسالة لفريق Grind.</p>
+    </div>
+  </main>
+  <button type="button" class="lang-toggle lang-fixed">عربي / EN</button>
+  <script>
+    const set = (l) => { const h = document.documentElement; h.lang = l; h.dir = l === "ar" ? "rtl" : "ltr"; document.querySelectorAll("[data-l]").forEach((e) => (e.hidden = e.dataset.l !== l)); try { localStorage.setItem("grind_lang", l); } catch {} };
+    document.querySelectorAll(".lang-toggle").forEach((b) => b.addEventListener("click", () => set(document.documentElement.lang === "ar" ? "en" : "ar")));
+    try { if (localStorage.getItem("grind_lang") === "ar") set("ar"); } catch {}
+  </script>
+</body>
+</html>

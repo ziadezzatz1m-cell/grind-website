@@ -1,27 +1,35 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#efefed" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
   <title>Page not found — Grind</title>
   <meta name="robots" content="noindex" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&family=Sora:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
   <main class="hero">
-    <div class="hero-content">
-      <span class="badge"><i class="pulse"></i> 404</span>
-      <h1 class="headline">This page doesn't <em style="font-style:normal;color:var(--green)">exist.</em></h1>
-      <p class="lead">But your growth can. Head back home or book a call with us.</p>
-      <div class="hero-actions">
-        <a href="/" class="btn btn-outline">Back to home</a>
-        <a href="https://calendly.com/ziadezzatb2b/30min" target="_blank" rel="noopener" class="btn btn-accent">Book a free 30-min call <span class="arrow">→</span></a>
-      </div>
+    <div data-l="en">
+    <div class="container">
+      <h1>This page <em>doesn’t exist.</em></h1>
+      <div class="actions"><a href="/" class="btn">Back to home</a></div>
+    </div>
+    </div>
+    <div data-l="ar" hidden>
+    <div class="container">
+      <h1>الصفحة دي <em>مش موجودة.</em></h1>
+      <div class="actions"><a href="/" class="btn">ارجع للرئيسية</a></div>
+    </div>
     </div>
   </main>
+  <button type="button" class="lang-toggle lang-fixed">عربي / EN</button>
+  <script>
+    const set = (l) => { const h = document.documentElement; h.lang = l; h.dir = l === "ar" ? "rtl" : "ltr"; document.querySelectorAll("[data-l]").forEach((e) => (e.hidden = e.dataset.l !== l)); try { localStorage.setItem("grind_lang", l); } catch {} };
+    document.querySelectorAll(".lang-toggle").forEach((b) => b.addEventListener("click", () => set(document.documentElement.lang === "ar" ? "en" : "ar")));
+    try { if (localStorage.getItem("grind_lang") === "ar") set("ar"); } catch {}
+  </script>
 </body>
 </html>

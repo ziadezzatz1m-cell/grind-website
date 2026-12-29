@@ -1,279 +1,202 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Grind — Growth Partners for Ecommerce Brands</title>
-  <meta name="description" content="Grind partners with ecommerce brands stuck at the same number to build profitable, scalable businesses. Systems · AI · Profit — not more ads." />
-  <meta name="theme-color" content="#ffffff" />
+  <title>Grind — Selling, but are you making money?</title>
+  <meta name="description" content="Grind is the growth partner for ecommerce brands stuck at the same number: finance, CRO, creatives and ads, so your net profit grows." />
+  <meta name="theme-color" content="#efefed" />
   <link rel="canonical" href="https://grind-website.ziadezzatz1m.workers.dev/" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-
-  <!-- Link previews (WhatsApp, Instagram, LinkedIn, X) -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Grind" />
-  <meta property="og:title" content="Grind — I lead your business like it's mine." />
-  <meta property="og:description" content="For ecom brands stuck at the same number. Systems · AI · Profit — not more ads." />
+  <meta property="og:title" content="You’re selling… but are you actually making money?" />
+  <meta property="og:description" content="For ecommerce brands stuck at the same number. Book a free 30-minute call." />
   <meta property="og:url" content="https://grind-website.ziadezzatz1m.workers.dev/" />
   <meta property="og:image" content="https://grind-website.ziadezzatz1m.workers.dev/og-image.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800;900&family=IBM+Plex+Mono:wght@500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
-  <!-- Floating navbar -->
-  <header class="nav-wrap">
-    <nav class="navbar">
-      <a href="#top" class="logo">GRIND<span>.</span></a>
-      <div class="nav-links" id="navLinks">
-        <a href="#about">About</a>
-        <a href="#system">Our System</a>
-        <a href="#services">What You Get</a>
-        <a href="#testimonials">Testimonials</a>
-        <a href="#team">Team</a>
-        <a href="https://calendly.com/ziadezzatb2b/30min" target="_blank" rel="noopener" class="btn btn-accent nav-cta">Book a free call</a>
-      </div>
-      <a href="https://calendly.com/ziadezzatb2b/30min" target="_blank" rel="noopener" class="btn btn-accent btn-sm">Book a call</a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Open menu"><span></span><span></span></button>
-    </nav>
+  <header class="nav">
+    <div class="container nav-inner">
+      <button type="button" class="lang-toggle" lang="ar">العربية</button>
+      <a href="#top" class="logo" dir="ltr">GRIND<span>.</span></a>
+      <a href="#apply" class="btn btn-sm" data-cta="navbar" data-ar="احجز مكالمتك">Book your call</a>
+    </div>
   </header>
 
   <main id="top">
 
-    <!-- Hero -->
     <section class="hero">
-      <div class="grid-bg" id="gridBg" aria-hidden="true"></div>
-      <div class="glow glow-1" aria-hidden="true"></div>
-
-      <div class="hero-content">
-        <span class="badge anim" style="--d:0">
-          <i class="pulse"></i> For ecom brands stuck at the same number
-        </span>
-
-        <h1 class="headline" id="headline">I lead your business like it's <em>mine.</em></h1>
-
-        <p class="tagline anim" style="--d:6">
-          <span class="chip">Systems</span>
-          <span class="chip">AI</span>
-          <span class="chip">Profit</span>
-          <span class="not">— not <s>more ads</s></span>
-        </p>
-
-        <p class="lead anim" style="--d:7">
-          We don't just run advertising campaigns — we partner with ecommerce brands to build
-          profitable, scalable businesses through data, strategy, and performance marketing.
-        </p>
-
-        <div class="hero-actions anim" style="--d:8">
-          <a href="https://calendly.com/ziadezzatb2b/30min" target="_blank" rel="noopener" class="btn btn-accent magnetic">
-            Book a free 30-min call <span class="arrow">→</span>
-          </a>
-          <a href="#system" class="btn btn-outline">See how we work</a>
+      <div class="container hero-inner">
+        <span class="eyebrow" data-ar="لبراندات الإي كوميرس الواقفة عند رقم">For ecommerce brands stuck at the same number</span>
+        <h1 data-ar="بتبيع… بس مش عارف &lt;em&gt;بتكسب ولا لأ؟&lt;/em&gt;">You’re selling… but are you <em>actually making money?</em></h1>
+        <p class="lead" data-ar="بنشتغل على أرقامك وعرضك ومتجرك وكرياتيفك وإعلاناتك، عشان الرقم اللي يكبر هو &lt;b&gt;صافي ربحك&lt;/b&gt;، مش المبيعات على الشاشة وبس.">We work on your numbers, offer, store, creatives and ads, so the number that grows is your <b>net profit</b>, not just the sales on your screen.</p>
+        <div class="actions">
+          <a href="#apply" class="btn btn-lg" data-cta="hero" data-ar="احجز مكالمة 30 دقيقة مجانية ←">Book a free 30-minute call →</a>
         </div>
+        <p class="fine" data-ar="فاشن · أكل ومشروبات · ميديكال">Fashion · Food &amp; beverage · Medical</p>
       </div>
-
-      <div class="scroll-hint" aria-hidden="true"><span></span></div>
     </section>
 
-    <!-- Brands -->
-    <section class="brands" aria-label="Brands we've worked with">
-      <p class="brands-title">Brands we've grown with</p>
-      <div class="brands-strip">
-        <div class="brands-track" id="brandsTrack">
-          <!-- Fashion brands first -->
-          <img src="assets/brands/sxteen.webp" alt="SXTEEN" width="120" height="120" />
-          <img src="assets/brands/saint-ivy.webp" alt="Saint Ivy" width="120" height="120" />
-          <img src="assets/brands/noise.webp" alt="Noise" width="120" height="120" />
-          <img src="assets/brands/libre.webp" alt="Libre" width="120" height="120" />
-          <img src="assets/brands/emy.webp" alt="EMY" width="120" height="120" />
-          <img src="assets/brands/your-closet.webp" alt="Your Closet" width="120" height="120" />
-          <img src="assets/brands/oqym.webp" alt="OQYM" width="120" height="120" />
-          <img src="assets/brands/lufick.webp" alt="LUFICK" width="120" height="120" />
-          <img src="assets/brands/taxis.webp" alt="TAXIS" width="120" height="120" />
-          <!-- Other categories last -->
-          <img src="assets/brands/ovey.webp" alt="OVEY" width="120" height="120" />
-          <img src="assets/brands/tur-senin.webp" alt="Tur Senin" width="120" height="120" />
-          <img src="assets/brands/orakit.webp" alt="Orakit" width="120" height="120" />
-          <img src="assets/brands/asem-elshazly.webp" alt="Asem El Shazly Stores" width="120" height="120" />
+    <section class="brands" aria-label="Brands we’ve worked with">
+      <p class="brands-title" data-ar="براندات اشتغلنا معاها">Brands we’ve worked with</p>
+      <div class="strip" dir="ltr">
+        <div class="track" id="brandsTrack">
+          <img src="assets/brands/sxteen.webp" alt="SXTEEN" width="96" height="96" />
+          <img src="assets/brands/saint-ivy.webp" alt="Saint Ivy" width="96" height="96" />
+          <img src="assets/brands/noise.webp" alt="Noise" width="96" height="96" />
+          <img src="assets/brands/libre.webp" alt="Libre" width="96" height="96" />
+          <img src="assets/brands/emy.webp" alt="EMY" width="96" height="96" />
+          <img src="assets/brands/your-closet.webp" alt="Your Closet" width="96" height="96" />
+          <img src="assets/brands/oqym.webp" alt="OQYM" width="96" height="96" />
+          <img src="assets/brands/lufick.webp" alt="LUFICK" width="96" height="96" />
+          <img src="assets/brands/taxis.webp" alt="TAXIS" width="96" height="96" />
+          <img src="assets/brands/ovey.webp" alt="OVEY" width="96" height="96" />
+          <img src="assets/brands/tur-senin.webp" alt="Tur Senin" width="96" height="96" />
+          <img src="assets/brands/orakit.webp" alt="Orakit" width="96" height="96" />
+          <img src="assets/brands/asem-elshazly.webp" alt="Asem El Shazly Stores" width="96" height="96" />
         </div>
       </div>
     </section>
 
-    <!-- Marquee -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>Meta Ads</span><b>✦</b><span>TikTok Ads</span><b>✦</b><span>Google Ads</span><b>✦</b>
-        <span>Creative Testing</span><b>✦</b><span>CRO</span><b>✦</b><span>AI Systems</span><b>✦</b>
-        <span>Net Profit</span><b>✦</b><span>Scaling Strategy</span><b>✦</b><span>Restock Planning</span><b>✦</b>
-        <span>Meta Ads</span><b>✦</b><span>TikTok Ads</span><b>✦</b><span>Google Ads</span><b>✦</b>
-        <span>Creative Testing</span><b>✦</b><span>CRO</span><b>✦</b><span>AI Systems</span><b>✦</b>
-        <span>Net Profit</span><b>✦</b><span>Scaling Strategy</span><b>✦</b><span>Restock Planning</span><b>✦</b>
-      </div>
-    </div>
-
-    <!-- About: scroll-lit statement -->
-    <section class="section" id="about">
+    <section class="section alt" id="how">
       <div class="container narrow">
-        <span class="eyebrow reveal">01 — About Grind</span>
-        <h2 class="reveal">Growth is the goal — <span class="accent">not just the ads.</span></h2>
-        <p class="statement" id="statement">
-          Our focus isn't just getting more sales. It's building sustainable growth and increasing
-          net profit. We help you build a business that grows consistently — not just campaigns that perform.
-        </p>
+        <h2 data-ar="بنعمل إيه، &lt;span&gt;وإزاي؟&lt;/span&gt;">What we do, <span>and how.</span></h2>
+        <p class="intro" data-ar="اتفرج على الفيديو عن الاستراتيجية بتاعتنا.">Watch the video about our strategy.</p>
+        <div class="how-video" dir="ltr"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DdFgRM0I4Fw/" data-instgrm-version="14"><a href="https://www.instagram.com/p/DdFgRM0I4Fw/" target="_blank" rel="noopener" data-ar="شوف على إنستجرام">Watch on Instagram</a></blockquote></div>
       </div>
     </section>
 
-    <!-- System flow -->
+    <section class="section" id="problem">
+      <div class="container">
+        <h2 data-ar="لو دي حالتك، &lt;span&gt;المشكلة غالباً مش في الإعلان بس.&lt;/span&gt;">Sound familiar? <span>The problem is rarely just the ads.</span></h2>
+        <div class="grid g4">
+          <article class="card"><h3 data-ar="المبيعات واقفة">Sales are stuck</h3><p data-ar="بقالك شهور عند نفس الرقم، وكل ما تزود الميزانية التكلفة بتعلى.">Months at the same number, and every budget increase pushes your costs up.</p></article>
+          <article class="card"><h3 data-ar="أوردرات كتير وفلوس قليلة">Lots of orders, little money</h3><p data-ar="الداشبورد شكله حلو، وآخر الشهر الالتزامات مش متغطية.">The dashboard looks great, but at month end the bills aren’t covered.</p></article>
+          <article class="card"><h3 data-ar="مرتجعات بتاكل الربح">Returns eat your profit</h3><p data-ar="الأوردر المتسجل مش فلوس غير لما يتسلم ويتحصل.">A placed order isn’t money until it’s delivered and collected.</p></article>
+          <article class="card"><h3 data-ar="قراراتك بالإحساس">Decisions by gut feel</h3><p data-ar="مش عارف هامشك الحقيقي ولا أقصى تكلفة تقدر تدفعها في العميل.">You don’t know your real margin or the most you can pay for a customer.</p></article>
+        </div>
+      </div>
+    </section>
+
+
     <section class="section" id="system">
       <div class="container">
-        <div class="section-head">
-          <span class="eyebrow reveal">02 — Our System</span>
-          <h2 class="reveal">Advertising is only <span class="accent">one part</span> of the growth system.</h2>
-          <p class="section-intro reveal">Every decision we make is based on the full picture of your business.</p>
+        <h2 data-ar="بنساعدك من &lt;span&gt;4 جهات مع بعض.&lt;/span&gt;">We help you from <span>4 sides at once.</span></h2>
+        <div class="grid g4">
+          <article class="card pillar"><b>01</b><h3 data-ar="الفاينانس">Finance</h3><p data-ar="صافي الربح، الهوامش، التكاليف، وخطة المخزون. القرار طالع من رقم.">Net profit, margins, costs and stock planning. Every decision starts from a number.</p></article>
+          <article class="card pillar"><b>02</b><h3 data-ar="تحسين التحويل (CRO)">Conversion rate optimization</h3><p data-ar="المتجر والفانل: الزوار بيقعوا فين، وإزاي نكسب أكتر من نفس الترافيك.">Your store and funnel: where visitors drop off, and how to earn more from the same traffic.</p></article>
+          <article class="card pillar"><b>03</b><h3 data-ar="الكرياتيف">Creatives</h3><p data-ar="زوايا وإعلانات بتتعمل عشان تتختبر وتتحسن، مش عشان تبقى شكلها حلو.">Angles and ads built to be tested and improved, not just to look good.</p></article>
+          <article class="card pillar"><b>04</b><h3 data-ar="الإعلانات والأوديت">Ads and audit</h3><p data-ar="إدارة وأوديت تكنيكال، ومراجعة العرض بتاعك، واستكشاف فرص النمو.">Technical management and audits, a review of your offer, and finding growth opportunities.</p></article>
         </div>
-
-        <div class="flow reveal" id="flow">
-          <div class="flow-line"><i class="flow-pulse"></i></div>
-          <div class="flow-node"><span class="n">01</span><h3>Business Analysis</h3><p>How your business really makes money.</p></div>
-          <div class="flow-node"><span class="n">02</span><h3>Financial Insights</h3><p>Margins and costs guide every budget.</p></div>
-          <div class="flow-node"><span class="n">03</span><h3>Customer Data</h3><p>Who buys, why, and what brings them back.</p></div>
-          <div class="flow-node"><span class="n">04</span><h3>Creative Strategy</h3><p>Angles built to be tested and improved.</p></div>
-          <div class="flow-node"><span class="n">05</span><h3>Performance Marketing</h3><p>Campaigns structured to scale profitably.</p></div>
-          <div class="flow-node"><span class="n">06</span><h3>Continuous Optimization</h3><p>Test, analyze, optimize, scale.</p></div>
-          <div class="flow-node flow-end"><span class="n">$</span><h3>Net Profit</h3><p>The only number that matters.</p></div>
-        </div>
-
-        <div class="system-video">
-          <div class="system-copy reveal">
-            <span class="eyebrow">Behind the scenes</span>
-            <h3>See how we actually work.</h3>
-            <p>No fluff, no vanity metrics. A real look at how we plan, test, and scale for the brands we partner with.</p>
-            <a href="https://calendly.com/ziadezzatb2b/30min" target="_blank" rel="noopener" class="btn btn-accent">
-              Book a free 30-min call <span class="arrow">→</span>
-            </a>
-          </div>
-          <div class="ig-item reveal">
-            <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DdFgRM0I4Fw/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14">
-              <a href="https://www.instagram.com/p/DdFgRM0I4Fw/" target="_blank" rel="noopener">Watch on Instagram</a>
-            </blockquote>
-          </div>
-        </div>
+        <ul class="deliver">
+          <li data-ar="أوديت للبيزنس والأداء">Business &amp; performance audit</li><li data-ar="استراتيجية نمو واستشارات">Growth strategy &amp; consulting</li><li data-ar="إدارة الإعلانات (Meta وTikTok وGoogle)">Ad management (Meta, TikTok, Google)</li><li data-ar="توجيه واختبار الكرياتيف">Creative direction &amp; testing</li><li data-ar="تحليل الفانل وتوصيات CRO">Funnel analysis &amp; CRO</li><li data-ar="توزيع الميزانية وخطة التوسع">Budget allocation &amp; scaling</li><li data-ar="تخطيط المخزون">Restock planning</li><li data-ar="مراجعة مالية وصافي ربح">Financial &amp; net profit review</li><li data-ar="توصيات نمو شهرية">Monthly growth recommendations</li><li data-ar="تقارير أداء">Performance reporting</li>
+        </ul>
       </div>
     </section>
 
-    <!-- What you get -->
-    <section class="section" id="services">
+    <section class="section alt" id="ai-retention">
       <div class="container">
-        <div class="section-head">
-          <span class="eyebrow reveal">03 — What You Get</span>
-          <h2 class="reveal">Everything you get as a <span class="accent">Grind Growth Partner.</span></h2>
-        </div>
-        <div class="cards">
-          <article class="card reveal"><span class="card-n">01</span><h3>Business &amp; Performance Audit</h3></article>
-          <article class="card reveal"><span class="card-n">02</span><h3>Growth Strategy &amp; Consultation</h3></article>
-          <article class="card reveal"><span class="card-n">03</span><h3>Performance Marketing Management</h3></article>
-          <article class="card reveal"><span class="card-n">04</span><h3>Creative Direction &amp; Testing</h3></article>
-          <article class="card reveal"><span class="card-n">05</span><h3>Funnel Analysis &amp; CRO Recommendations</h3></article>
-          <article class="card reveal"><span class="card-n">06</span><h3>Budget Allocation &amp; Scaling Strategy</h3></article>
-          <article class="card reveal"><span class="card-n">07</span><h3>Restock Planning</h3></article>
-          <article class="card reveal"><span class="card-n">08</span><h3>Financial &amp; Net Profit Review</h3></article>
-          <article class="card reveal"><span class="card-n">09</span><h3>Monthly Growth Recommendations</h3></article>
-          <article class="card reveal"><span class="card-n">10</span><h3>Performance Reporting</h3></article>
+        <h2 data-ar="ومش بنقف عند أول أوردر: &lt;span&gt;ريتنشن وذكاء اصطناعي.&lt;/span&gt;">We don’t stop at the first order: <span>retention and AI.</span></h2>
+        <div class="grid g3">
+          <article class="card"><h3 data-ar="ريتنشن ماركتنج">Retention marketing</h3><p data-ar="بنشتغل على إن العميل يرجع يشتري تاني، بالتعاون مع &lt;b dir=&quot;ltr&quot;&gt;Yozo&lt;/b&gt; كشريك لينا.">We work on bringing customers back to buy again, in collaboration with our partner <b dir="ltr">Yozo</b>.</p></article>
+          <article class="card"><h3 data-ar="كرياتيف بالـ AI">AI-powered creatives</h3><p data-ar="بندخل الذكاء الاصطناعي في صناعة الكرياتيف عشان نطلع أفكار ونختبرها أسرع.">We use AI in creative production to come up with ideas and test them faster.</p></article>
+          <article class="card"><h3 data-ar="تحليل مالي بالـ AI">AI financial analysis</h3><p data-ar="بنستخدمه في قراية الأرقام المالية، عشان القرار يبقى مبني على داتا.">We use it to read your financials, so decisions are built on data.</p></article>
         </div>
       </div>
     </section>
 
-    <!-- Testimonials -->
+    <section class="section" id="results">
+      <div class="container">
+        <h2 data-ar="أرقام من الداشبورد، &lt;span&gt;مش كلام.&lt;/span&gt;">Numbers from the dashboard, <span>not talk.</span></h2>
+        <p class="intro" data-ar="لقطات من Shopify لبراندات اشتغلنا معاها.">Shopify screenshots from brands we’ve worked with.</p>
+        <div class="grid g3">
+          <figure class="card shot"><a href="assets/results/r4.jpg" target="_blank"><img src="assets/results/r4.jpg" alt="EGP 3M in sales, May to September 2026" loading="lazy" width="900" height="640" /></a><figcaption><b data-ar="3 مليون جنيه">EGP 3M</b><span data-ar="مبيعات من مايو لـ 12 سبتمبر 2026">Sales, May to 12 Sep 2026</span></figcaption></figure>
+          <figure class="card shot"><a href="assets/results/r2.jpg" target="_blank"><img src="assets/results/r2.jpg" alt="EGP 1M and 523 orders in June" loading="lazy" width="900" height="640" /></a><figcaption><b data-ar="مليون جنيه · 523 أوردر">EGP 1M · 523 orders</b><span data-ar="يونيو، المبيعات +57%">June, sales +57%</span></figcaption></figure>
+          <figure class="card shot"><a href="assets/results/r6.jpg" target="_blank"><img src="assets/results/r6.jpg" alt="EGP 1.04M and 1,383 orders, October–November" loading="lazy" width="900" height="640" /></a><figcaption><b data-ar="1.04 مليون جنيه · 1,383 أوردر">EGP 1.04M · 1,383 orders</b><span data-ar="أكتوبر ونوفمبر، المبيعات +32%">October–November, sales +32%</span></figcaption></figure>
+          <figure class="card shot"><a href="assets/results/r1.jpg" target="_blank"><img src="assets/results/r1.jpg" alt="EGP 577K in August" loading="lazy" width="900" height="640" /></a><figcaption><b data-ar="577 ألف جنيه">EGP 577K</b><span data-ar="أغسطس، المبيعات +5%">August, sales +5%</span></figcaption></figure>
+          <figure class="card shot"><a href="assets/results/r3.jpg" target="_blank"><img src="assets/results/r3.jpg" alt="EGP 388K and 515 orders, May to September 2026" loading="lazy" width="900" height="640" /></a><figcaption><b data-ar="388 ألف جنيه · 515 أوردر">EGP 388K · 515 orders</b><span data-ar="من مايو لـ 13 سبتمبر 2026، الأوردرات +472%">May to 13 Sep 2026, orders +472%</span></figcaption></figure>
+          <figure class="card shot"><a href="assets/results/r5.jpg" target="_blank"><img src="assets/results/r5.jpg" alt="EGP 704K and 275 orders, October–November" loading="lazy" width="900" height="640" /></a><figcaption><b data-ar="704 ألف جنيه · 275 أوردر">EGP 704K · 275 orders</b><span data-ar="أكتوبر ونوفمبر، مبيعات ثابتة والأوردرات +19%">October–November, flat sales, orders +19%</span></figcaption></figure>
+        </div>
+        <p class="fine" data-ar="دي أرقام مبيعات مش صافي ربح، وكل بيزنس ونتيجته.">These are sales figures, not net profit. Results differ from business to business.</p>
+      </div>
+    </section>
+
+    <section class="section alt" id="fit">
+      <div class="container">
+        <h2 data-ar="إحنا &lt;span&gt;مش لكل الناس.&lt;/span&gt;">We’re <span>not for everyone.</span></h2>
+        <div class="grid g2">
+          <article class="card yes"><h3 data-ar="مناسبين ليك لو">We’re a fit if</h3><ul><li data-ar="عندك براند بيبيع فعلاً وواقف عند رقم">You have a brand that already sells and is stuck</li><li data-ar="عايز تعرف أرقامك وتاخد قرارك منها">You want to know your numbers and decide from them</li><li data-ar="مستعد توفر محتوى وتشتغل معانا على المتجر والعرض">You’ll provide content and work with us on the store and offer</li><li data-ar="بتفكر في براند يكمل، مش ضربة وخلاص">You’re building a brand to last, not a one-off hit</li></ul></article>
+          <article class="card no"><h3 data-ar="مش مناسبين لو">We’re not a fit if</h3><ul><li data-ar="عايز حد يطلق إعلانات وبس من غير ما يبص على الأرقام">You only want someone to launch ads without looking at numbers</li><li data-ar="مش ناوي تتابع أرقامك ولا التقارير">You won’t track your numbers or read the reports</li><li data-ar="معتمد على منتج واحد متقلد ومحروق">You rely on a single copied, burnt-out product</li><li data-ar="بتدور على وعد بمكسب سريع وسهل">You’re looking for a promise of quick, easy money</li></ul></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="steps">
+      <div class="container">
+        <h2 data-ar="هيحصل إيه &lt;span&gt;بعد ما تقدّم؟&lt;/span&gt;">What happens <span>after you apply?</span></h2>
+        <ol class="grid g3 steps">
+          <li class="card"><h3 data-ar="تجاوب على كام سؤال">Answer a few questions</h3><p data-ar="دقيقة واحدة عن البراند والمبيعات ومكان الزنقة.">One minute about your brand, sales and where you’re stuck.</p></li>
+          <li class="card"><h3 data-ar="تختار ميعاد">Pick a time</h3><p data-ar="مكالمة 30 دقيقة مجانية على الميعاد اللي يناسبك.">A free 30-minute call at a time that suits you.</p></li>
+          <li class="card"><h3 data-ar="نبص على وضعك">We look at where you are</h3><p data-ar="البراند فين النهارده، وفرصة النمو مستخبية فين.">Where the brand is today, and where the growth is hiding.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section alt" id="apply">
+      <div class="container narrow">
+        <h2 data-ar="قدّم على &lt;span&gt;مكالمتك المجانية.&lt;/span&gt;">Apply for <span>your free call.</span></h2>
+
+        <form id="leadForm" class="panel fields">
+          <label><span data-ar="اسمك">Your name</span><input name="name" required autocomplete="name" /></label>
+          <label><span data-ar="رقم الواتساب">WhatsApp number</span><input name="phone" type="tel" required autocomplete="tel" inputmode="tel" pattern="\+?[0-9 ]{10,16}" title="Digits only, e.g. 01012345678" dir="ltr" /></label>
+          <label><span data-ar="اسم البراند">Brand name</span><input name="brand" required /></label>
+          <label><span data-ar="لينك المتجر أو الصفحة">Store or page link</span><input name="link" required dir="ltr" /></label>
+          <label><span data-ar="المجال">Niche</span><select name="niche" required><option value="" data-ar="اختار">Choose</option><option value="Fashion" data-ar="فاشن">Fashion</option><option value="Food & beverage" data-ar="أكل ومشروبات">Food &amp; beverage</option><option value="Medical" data-ar="ميديكال">Medical</option><option value="Other" data-ar="مجال تاني">Other</option></select></label>
+          <label><span data-ar="مبيعاتك في الشهر (جنيه)">Monthly sales (EGP)</span><select name="sales" required><option value="" data-ar="اختار">Choose</option><option value="under_100k" data-ar="أقل من 100 ألف">Under 100K</option><option value="100k_500k" data-ar="من 100 لـ 500 ألف">100K – 500K</option><option value="500k_2m" data-ar="من 500 ألف لـ 2 مليون">500K – 2M</option><option value="over_2m" data-ar="أكتر من 2 مليون">Over 2M</option></select></label>
+          <label class="full"><span data-ar="أكبر حاجة موقفاك">Your biggest blocker</span><select name="problem" required><option value="" data-ar="اختار">Choose</option><option value="Sales are stuck" data-ar="المبيعات واقفة">Sales are stuck</option><option value="Selling with no profit" data-ar="بنبيع ومفيش ربح">Selling with no profit</option><option value="Ads are expensive" data-ar="الإعلانات غالية">Ads are expensive</option><option value="Returns and delivery rate" data-ar="المرتجعات ونسبة التسليم">Returns and delivery rate</option><option value="Not sure where the problem is" data-ar="مش عارف المشكلة فين">Not sure where the problem is</option></select></label>
+          <label class="check full"><input type="checkbox" required /> <span data-ar="موافق إنكم تتواصلوا معايا بخصوص طلبي، حسب &lt;a href=&quot;privacy.html&quot; target=&quot;_blank&quot;&gt;سياسة الخصوصية&lt;/a&gt;.">I agree to be contacted about my request, per the <a href="privacy.html" target="_blank">privacy policy</a>.</span></label>
+          <button type="submit" class="btn btn-lg full" data-ar="التالي: اختار الميعاد ←">Next: pick a time →</button>
+        </form>
+
+        <div id="booking" class="panel" hidden>
+          <p class="step-note" id="bookingNote" data-ar="آخر خطوة: اختار الميعاد عشان طلبك يتأكد.">Last step: pick a time to confirm your request.</p>
+          <div id="calendlyBox"></div>
+          <p class="fine"><span data-ar="الكالندر مش ظاهر؟">Calendar not showing?</span> <a id="calendlyLink" href="https://calendly.com/ziadezzatb2b/30min" target="_blank" rel="noopener" data-ar="افتحه من هنا">Open it here</a></p>
+        </div>
+      </div>
+    </section>
+
+
     <section class="section" id="testimonials">
       <div class="container">
-        <div class="section-head">
-          <span class="eyebrow reveal">04 — Client Love</span>
-          <h2 class="reveal">Don't take our word for it. <span class="accent">Hear it from them.</span></h2>
-        </div>
-        <p class="swipe-hint">Swipe to see more <span>→</span></p>
-        <div class="ig-grid" id="reviews">
-          <div class="ig-item video-item reveal">
+        <h2 data-ar="متاخدش كلامنا، &lt;span&gt;اسمع منهم.&lt;/span&gt;">Don’t take our word for it. <span>Hear it from them.</span></h2>
+        <div class="reviews" id="reviews" dir="ltr">
+          <div class="review video-item">
             <video src="assets/testimonials/client-video-1.mp4" poster="assets/testimonials/client-video-1.jpg" preload="none" playsinline controls></video>
-            <button class="play-btn" aria-label="Play testimonial">▶</button>
+            <button class="play-btn" aria-label="Play video">▶</button>
           </div>
-          <div class="ig-item reveal">
-            <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DatYA_2oAbJ/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14">
-              <a href="https://www.instagram.com/p/DatYA_2oAbJ/" target="_blank" rel="noopener">Watch on Instagram</a>
-            </blockquote>
-          </div>
-          <div class="ig-item reveal">
-            <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DYAYuypoCzw/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14">
-              <a href="https://www.instagram.com/p/DYAYuypoCzw/" target="_blank" rel="noopener">Watch on Instagram</a>
-            </blockquote>
-          </div>
-          <div class="ig-item reveal">
-            <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DYIbdo4IWS2/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14">
-              <a href="https://www.instagram.com/p/DYIbdo4IWS2/" target="_blank" rel="noopener">Watch on Instagram</a>
-            </blockquote>
-          </div>
+          <div class="review"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DatYA_2oAbJ/" data-instgrm-version="14"><a href="https://www.instagram.com/p/DatYA_2oAbJ/" target="_blank" rel="noopener" data-ar="شوف على إنستجرام">Watch on Instagram</a></blockquote></div>
+          <div class="review"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DYAYuypoCzw/" data-instgrm-version="14"><a href="https://www.instagram.com/p/DYAYuypoCzw/" target="_blank" rel="noopener" data-ar="شوف على إنستجرام">Watch on Instagram</a></blockquote></div>
+          <div class="review"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DYIbdo4IWS2/" data-instgrm-version="14"><a href="https://www.instagram.com/p/DYIbdo4IWS2/" target="_blank" rel="noopener" data-ar="شوف على إنستجرام">Watch on Instagram</a></blockquote></div>
         </div>
-        <div class="carousel-controls">
-          <button class="carousel-btn" id="reviewsPrev" aria-label="Previous review">←</button>
-          <div class="carousel-dots" id="reviewsDots" aria-hidden="true"></div>
-          <button class="carousel-btn" id="reviewsNext" aria-label="Next review">→</button>
-        </div>
+        <div class="center"><a href="#apply" class="btn" data-cta="testimonials" data-ar="احجز مكالمتك ←">Book your call →</a></div>
       </div>
     </section>
 
-    <!-- Team -->
-    <section class="section" id="team">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow reveal">05 — The Team</span>
-          <h2 class="reveal">The people behind Grind. <span class="accent">Close to the work.</span></h2>
-        </div>
-        <div class="team">
-          <article class="member reveal">
-            <div class="avatar">ZE</div>
-            <h3>Ziad Ezzat</h3>
-          </article>
-          <article class="member reveal">
-            <div class="avatar">AS</div>
-            <h3>Abdelrahman Shemais</h3>
-          </article>
-          <article class="member reveal">
-            <div class="avatar">AA</div>
-            <h3>Adam Ali</h3>
-          </article>
-          <article class="member reveal">
-            <div class="avatar">MH</div>
-            <h3>Mohamed Haitham</h3>
-          </article>
-          <article class="member reveal">
-            <div class="avatar">HS</div>
-            <h3>Hamza Shabka</h3>
-          </article>
-          <article class="member reveal">
-            <div class="avatar">MO</div>
-            <h3>Menna Osman</h3>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- CTA -->
-    <section class="section" id="contact">
-      <div class="container">
-        <div class="cta reveal">
-          <div class="glow glow-2" aria-hidden="true"></div>
-          <span class="badge"><i class="pulse"></i> Stuck at the same number?</span>
-          <h2>Let's break it <em>together.</em></h2>
-          <p>Book a free 30-minute call. We'll look at where your brand is today and where the growth is hiding.</p>
-          <a href="https://calendly.com/ziadezzatb2b/30min" target="_blank" rel="noopener" class="btn btn-accent btn-lg magnetic">
-            Book your call <span class="arrow">→</span>
-          </a>
-        </div>
+    <section class="section alt" id="faq">
+      <div class="container narrow">
+        <h2 data-ar="أسئلة &lt;span&gt;بتتكرر.&lt;/span&gt;">Common <span>questions.</span></h2>
+        <details><summary data-ar="إيه الفرق بينكم وبين أي ميديا باينج؟">How are you different from a media buying agency?</summary><p data-ar="الإعلان جزء واحد. إحنا بنبص كمان على الفاينانس والمتجر والعرض والكرياتيف، ورقم النجاح عندنا صافي الربح.">Ads are one part. We also look at finance, the store, the offer and creatives, and we measure success by net profit.</p></details>
+        <details><summary data-ar="المكالمة بفلوس؟">Does the call cost anything?</summary><p data-ar="لأ، 30 دقيقة مجانية.">No, it’s a free 30 minutes.</p></details>
+        <details><summary data-ar="أجهّز إيه قبل المكالمة؟">What should I prepare?</summary><p data-ar="لو عندك: مبيعات آخر 3 شهور، تكلفة المنتج، صرف الإعلانات، ونسبة التسليم. ولو مش عندك، ده في حد ذاته أول حاجة هنتكلم فيها.">If you have them: the last 3 months of sales, product cost, ad spend and delivery rate. If you don’t, that’s the first thing we’ll talk about.</p></details>
+        <details><summary data-ar="بتشتغلوا مع أنهي مجالات؟">Which niches do you work with?</summary><p data-ar="براندات الإي كوميرس، وخصوصاً الفاشن والأكل والمشروبات والميديكال.">Ecommerce brands, especially fashion, food &amp; beverage and medical.</p></details>
       </div>
     </section>
 
@@ -281,16 +204,26 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <a href="#top" class="logo">GRIND<span>.</span></a>
-      <span>Systems · AI · Profit — not more ads</span>
+      <span class="logo" dir="ltr">GRIND<span>.</span></span>
+      <a href="privacy.html" data-ar="سياسة الخصوصية">Privacy policy</a>
       <span>© <span id="year"></span> Grind</span>
     </div>
   </footer>
 
-  <!-- Floating CTA -->
-  <a href="https://calendly.com/ziadezzatb2b/30min" target="_blank" rel="noopener" class="float-cta" id="floatCta">
-    <i class="pulse"></i> Book a free call
-  </a>
+  <a href="#apply" class="float-cta" id="floatCta" data-cta="floating" data-ar="احجز مكالمتك المجانية">Book your free call</a>
+
+  <dialog id="emailPopup" class="popup" aria-labelledby="popupTitle">
+    <button type="button" class="popup-close" id="popupClose" aria-label="Close">×</button>
+    <h3 id="popupTitle" data-ar="قبل ما تبدأ… &lt;em&gt;سيب لنا بياناتك&lt;/em&gt;">Before you start… <em>leave us your details</em></h3>
+    <p data-ar="عشان نقدر نتواصل معاك بخصوص نمو البراند بتاعك.">So we can reach you about growing your brand.</p>
+    <form id="popupForm">
+      <input type="email" name="email" required autocomplete="email" placeholder="name@example.com" aria-label="Email" dir="ltr" />
+      <input type="tel" name="phone" required autocomplete="tel" inputmode="tel" pattern="\+?[0-9 ]{10,16}" title="Digits only, e.g. 01012345678" placeholder="01012345678" aria-label="Phone number" dir="ltr" />
+      <button type="submit" class="btn" data-ar="ابعت">Send</button>
+    </form>
+    <small data-ar="بإرسال بياناتك إنت موافق على &lt;a href=&quot;privacy.html&quot; target=&quot;_blank&quot;&gt;سياسة الخصوصية&lt;/a&gt;.">By sending your details you agree to the <a href="privacy.html" target="_blank">privacy policy</a>.</small>
+    <button type="button" class="lang-toggle" lang="ar">العربية</button>
+  </dialog>
 
   <script src="script.js"></script>
 </body>
