@@ -35,10 +35,10 @@
 
 // ---------- Settings: paste the IDs here to switch each one on ----------
 const CONFIG = {
-  metaPixelId: "",       // Meta Pixel ID
+  metaPixelId: "2971305116579291", // Meta Pixel ID (dataset "GRIND Leads")
   googleAnalyticsId: "", // e.g. "G-XXXXXXXXXX"
   clarityProjectId: "",  // e.g. "abcd1234ef"
-  leadEndpoint: "",      // URL that receives each application (Google Apps Script, CRM webhook...)
+  leadEndpoint: "https://store-analytics-two.vercel.app/api/webhooks/leads/GesYtdMu0PE0?k=B6kUtIaHIwCFYaKv0D3_skwO", // GOS: receives each application and tells Meta the next steps
   calendlyUrl: "https://calendly.com/ziadezzatb2b/30min",
   // Monthly-sales answers that count as a qualified lead
   qualifiedSales: ["100k_500k", "500k_2m", "over_2m"],
@@ -126,6 +126,8 @@ try {
 } catch {}
 
 let leadPhone = "";
+let leadEventId = ""; // one id for this lead: the Pixel and the GOS server send the same one, so Meta counts each event once
+const cookie = (name) => (document.cookie.split("; ").find((c) => c.startsWith(name + "=")) || "").split("=").slice(1).join("=");
 const form = $("leadForm");
 form.addEventListener("focusin", () => track("form_start"), { once: true });
 form.addEventListener("submit", (e) => {
@@ -140,14 +142,15 @@ form.addEventListener("submit", (e) => {
       mode: "no-cors",
       keepalive: true,
       headers: { "Content-Type": "text/plain" },
-      body: JSON.stringify({ ...lead, ...utm, eventId, submittedAt: new Date().toISOString() }),
+      body: JSON.stringify({ ...lead, ...utm, eventId, fbp: cookie("_fbp"), fbc: cookie("_fbc"), submittedAt: new Date().toISOString() }),
     }).catch(() => {});
   }
 
   leadPhone = lead.phone;
+  leadEventId = eventId;
   track("generate_lead");
   pixel("track", "Lead", {}, { eventID: eventId });
-  if (CONFIG.qualifiedSales.includes(lead.sales)) pixel("trackCustom", "QualifiedLead");
+  if (CONFIG.qualifiedSales.includes(lead.sales)) pixel("trackCustom", "QualifiedLead", {}, { eventID: eventId });
 
   openBooking(lead);
 });
@@ -185,7 +188,7 @@ window.addEventListener("message", (e) => {
     }).catch(() => {});
   }
   track("meeting_booked");
-  pixel("track", "Schedule");
+  pixel("track", "Schedule", {}, leadEventId ? { eventID: leadEventId } : undefined);
 });
 
 // ---------- Testimonials ----------
