@@ -133,6 +133,9 @@ form.addEventListener("focusin", () => track("form_start"), { once: true });
 form.addEventListener("submit", (e) => {
   e.preventDefault();
   const lead = Object.fromEntries(new FormData(form));
+  // Instagram username (or a pasted link) -> clean handle, plus a profile link for the CRM
+  lead.handle = lead.handle.trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i, "").replace(/[/?#].*$/, "").replace(/^@+/, "").replace(/\s+/g, "");
+  lead.link = `https://instagram.com/${lead.handle}`;
   const eventId = `lead-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 
   if (CONFIG.leadEndpoint) {
@@ -156,11 +159,13 @@ form.addEventListener("submit", (e) => {
 });
 
 function openBooking(lead) {
-  const salesLabel = form.elements.sales.selectedOptions[0].textContent;
-  const note = `Brand: ${lead.brand} | ${lead.link} | ${lead.niche} | Sales: ${salesLabel} | Problem: ${lead.problem} | WhatsApp: ${lead.phone}`;
   const url = new URL(CONFIG.calendlyUrl);
   url.searchParams.set("name", lead.name);
-  url.searchParams.set("a1", note);
+  // Calendly asks for these again, so fill them in: phone and Instagram. (Its email box is the only thing left to type.)
+  // Calendly wants the phone with its country code (Egyptian numbers start with 0)
+  const digits = lead.phone.replace(/[^0-9]/g, "");
+  url.searchParams.set("a1", lead.phone.trim().startsWith("+") ? "+" + digits : digits.startsWith("0") ? "+20" + digits.slice(1) : "+" + digits);
+  url.searchParams.set("a2", "@" + lead.handle);
   url.searchParams.set("primary_color", "0077b6");
   Object.entries(utm).forEach(([k, v]) => k.startsWith("utm_") && url.searchParams.set(k, v));
 
