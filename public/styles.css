@@ -31,6 +31,7 @@ h1 { font-size: clamp(34px, 6.6vw, 72px); font-weight: 900; margin: 0 0 var(--s3
 .hook { font-weight: 800; font-size: clamp(19px, 2.6vw, 27px); margin-bottom: var(--s2); }
 .lead { max-width: 640px; margin: 0 auto; color: var(--muted); font-size: clamp(17px, 2vw, 20px); }
 .lead b { color: var(--ink); }
+.promise { max-width: 640px; margin: var(--s3) auto 0; font-weight: 800; }
 .actions { display: flex; gap: var(--s3); justify-content: center; flex-wrap: wrap; margin-top: var(--s5); }
 .fine { font-size: 14px; color: var(--muted); margin-top: var(--s3); text-align: center; }
 
