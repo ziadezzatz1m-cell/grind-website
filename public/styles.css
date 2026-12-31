@@ -147,3 +147,12 @@ details p { color: var(--muted); margin-top: var(--s2); }
 .ocean-text { position: relative; z-index: 2; text-align: center; color: #fff; }
 .ocean-text p { font-size: clamp(27px, 5vw, 48px); font-weight: 900; line-height: 1.4; max-width: 760px; margin-bottom: var(--s4); }
 .ocean .btn { background: #fff; border-color: #fff; color: var(--ink); min-width: 220px; }
+
+/* Menu (3 lines, top left) */
+.nav-inner .menu-btn { order: -1; display: inline-grid; align-content: center; gap: 4px; width: 40px; height: 36px; padding: 0 10px; background: transparent; border: 1px solid var(--ink); border-radius: var(--radius); cursor: pointer; }
+.menu-btn span { display: block; height: 2px; background: var(--ink); }
+.menu { position: absolute; top: 100%; left: 0; right: 0; background: var(--bg); border-bottom: 1px solid var(--line); box-shadow: 0 8px 16px rgba(0,0,0,.06); padding: var(--s2) var(--s3) var(--s3); }
+.menu[hidden] { display: none; }
+.menu a { display: block; padding: var(--s3) var(--s2); color: var(--ink); font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--line); }
+.menu a:last-child { border-bottom: 0; color: var(--accent); }
+@media (max-width: 420px) { .nav-inner { gap: var(--s2); } .nav-inner .menu-btn { width: 36px; padding: 0 9px; } .lang-toggle { padding: var(--s2); } }

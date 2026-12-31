@@ -26,10 +26,17 @@
 
   <header class="nav">
     <div class="container nav-inner">
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="menuList"><span></span><span></span><span></span></button>
       <button type="button" class="lang-toggle" lang="ar">العربية</button>
       <a href="#top" class="logo" dir="ltr">GRIND<span>.</span></a>
       <a href="#apply" class="btn btn-sm" data-cta="navbar" data-ar="احجز مكالمتك">Book your call</a>
     </div>
+    <nav class="menu" id="menuList" hidden>
+      <a href="#top" data-ar="الرئيسية">Home</a>
+      <a href="#testimonials" data-ar="آراء العملاء">Testimonials</a>
+      <a href="#results" data-ar="النتائج">Results</a>
+      <a href="#apply" data-ar="احجز مكالمة">Book a call</a>
+    </nav>
   </header>
 
   <main id="top">
@@ -120,67 +127,6 @@
       </div>
     </section>
 
-    <section class="section" id="results">
-      <div class="container">
-        <h2 data-ar="أرقام من الداشبورد، مش كلام.">Numbers from the dashboard, not talk.</h2>
-        <p class="intro" data-ar="لقطات من Shopify لبراندات اشتغلنا معاها.">Shopify screenshots from brands we’ve worked with.</p>
-        <div class="grid g3">
-          <figure class="card shot"><a href="assets/results/r4.jpg" target="_blank"><img src="assets/results/r4.jpg" alt="EGP 3M in sales, May to September 2026" loading="lazy" width="900" height="640" /></a><figcaption><b data-ar="3 مليون جنيه">EGP 3M</b><span data-ar="مبيعات من مايو لـ 12 سبتمبر 2026">Sales, May to 12 Sep 2026</span></figcaption></figure>
-          <figure class="card shot"><a href="assets/results/r2.jpg" target="_blank"><img src="assets/results/r2.jpg" alt="EGP 1M and 523 orders in June" loading="lazy" width="900" height="640" /></a><figcaption><b data-ar="مليون جنيه · 523 أوردر">EGP 1M · 523 orders</b><span data-ar="يونيو، المبيعات +57%">June, sales +57%</span></figcaption></figure>
-          <figure class="card shot"><a href="assets/results/r6.jpg" target="_blank"><img src="assets/results/r6.jpg" alt="EGP 1.04M and 1,383 orders, October–November" loading="lazy" width="900" height="640" /></a><figcaption><b data-ar="1.04 مليون جنيه · 1,383 أوردر">EGP 1.04M · 1,383 orders</b><span data-ar="أكتوبر ونوفمبر، المبيعات +32%">October–November, sales +32%</span></figcaption></figure>
-          <figure class="card shot"><a href="assets/results/r1.jpg" target="_blank"><img src="assets/results/r1.jpg" alt="EGP 577K in August" loading="lazy" width="900" height="640" /></a><figcaption><b data-ar="577 ألف جنيه">EGP 577K</b><span data-ar="أغسطس، المبيعات +5%">August, sales +5%</span></figcaption></figure>
-          <figure class="card shot"><a href="assets/results/r3.jpg" target="_blank"><img src="assets/results/r3.jpg" alt="EGP 388K and 515 orders, May to September 2026" loading="lazy" width="900" height="640" /></a><figcaption><b data-ar="388 ألف جنيه · 515 أوردر">EGP 388K · 515 orders</b><span data-ar="من مايو لـ 13 سبتمبر 2026، الأوردرات +472%">May to 13 Sep 2026, orders +472%</span></figcaption></figure>
-          <figure class="card shot"><a href="assets/results/r5.jpg" target="_blank"><img src="assets/results/r5.jpg" alt="EGP 704K and 275 orders, October–November" loading="lazy" width="900" height="640" /></a><figcaption><b data-ar="704 ألف جنيه · 275 أوردر">EGP 704K · 275 orders</b><span data-ar="أكتوبر ونوفمبر، مبيعات ثابتة والأوردرات +19%">October–November, flat sales, orders +19%</span></figcaption></figure>
-        </div>
-        <p class="fine" data-ar="دي أرقام مبيعات مش صافي ربح، وكل بيزنس ونتيجته.">These are sales figures, not net profit. Results differ from business to business.</p>
-      </div>
-    </section>
-
-    <section class="section alt" id="fit">
-      <div class="container">
-        <h2 data-ar="إحنا مش لكل الناس.">We’re not for everyone.</h2>
-        <div class="grid g2">
-          <article class="card yes"><h3 data-ar="مناسبين ليك لو">We’re a fit if</h3><ul><li data-ar="عندك براند بيبيع فعلاً وواقف عند رقم">You have a brand that already sells and is stuck</li><li data-ar="عايز تعرف أرقامك وتاخد قرارك منها">You want to know your numbers and decide from them</li><li data-ar="مستعد توفر محتوى وتشتغل معانا على المتجر والعرض">You’ll provide content and work with us on the store and offer</li><li data-ar="بتفكر في براند يكمل، مش ضربة وخلاص">You’re building a brand to last, not a one-off hit</li></ul></article>
-          <article class="card no"><h3 data-ar="مش مناسبين لو">We’re not a fit if</h3><ul><li data-ar="عايز حد يطلق إعلانات وبس من غير ما يبص على الأرقام">You only want someone to launch ads without looking at numbers</li><li data-ar="مش ناوي تتابع أرقامك ولا التقارير">You won’t track your numbers or read the reports</li><li data-ar="معتمد على منتج واحد متقلد ومحروق">You rely on a single copied, burnt-out product</li><li data-ar="بتدور على وعد بمكسب سريع وسهل">You’re looking for a promise of quick, easy money</li></ul></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="steps">
-      <div class="container">
-        <h2 data-ar="هيحصل إيه بعد ما تقدّم؟">What happens after you apply?</h2>
-        <ol class="grid g3 steps">
-          <li class="card"><h3 data-ar="تجاوب على كام سؤال">Answer a few questions</h3><p data-ar="دقيقة واحدة عن البراند والمبيعات ومكان الزنقة.">One minute about your brand, sales and where you’re stuck.</p></li>
-          <li class="card"><h3 data-ar="تختار ميعاد">Pick a time</h3><p data-ar="مكالمة 30 دقيقة مجانية على الميعاد اللي يناسبك.">A free 30-minute call at a time that suits you.</p></li>
-          <li class="card"><h3 data-ar="نبص على وضعك">We look at where you are</h3><p data-ar="البراند فين النهارده، وفرصة النمو مستخبية فين.">Where the brand is today, and where the growth is hiding.</p></li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="section alt" id="apply">
-      <div class="container narrow">
-        <h2 data-ar="قدّم على مكالمتك المجانية.">Apply for your free call.</h2>
-
-        <form id="leadForm" class="panel fields">
-          <label><span data-ar="اسمك">Your name</span><input name="name" required autocomplete="name" /></label>
-          <label><span data-ar="رقم الواتساب">WhatsApp number</span><input name="phone" type="tel" required autocomplete="tel" inputmode="tel" pattern="\+?[0-9 ]{10,16}" title="Digits only, e.g. 01012345678" dir="ltr" /></label>
-          <label><span data-ar="اسم الحساب على إنستجرام">Instagram username</span><input name="handle" required dir="ltr" placeholder="@yourbrand" autocapitalize="none" autocorrect="off" spellcheck="false" /></label>
-          <label><span data-ar="المجال">Niche</span><select name="niche" required><option value="" data-ar="اختار">Choose</option><option value="Fashion" data-ar="فاشن">Fashion</option><option value="Food & beverage" data-ar="أكل ومشروبات">Food &amp; beverage</option><option value="Medical" data-ar="ميديكال">Medical</option><option value="Other" data-ar="مجال تاني">Other</option></select></label>
-          <label><span data-ar="مبيعاتك في الشهر (جنيه)">Monthly sales (EGP)</span><select name="sales" required><option value="" data-ar="اختار">Choose</option><option value="under_100k" data-ar="أقل من 100 ألف">Under 100K</option><option value="100k_500k" data-ar="من 100 لـ 500 ألف">100K – 500K</option><option value="500k_2m" data-ar="من 500 ألف لـ 2 مليون">500K – 2M</option><option value="over_2m" data-ar="أكتر من 2 مليون">Over 2M</option></select></label>
-          <label class="full"><span data-ar="أكبر حاجة موقفاك">Your biggest blocker</span><select name="problem" required><option value="" data-ar="اختار">Choose</option><option value="Sales are stuck" data-ar="المبيعات واقفة">Sales are stuck</option><option value="Selling with no profit" data-ar="بنبيع ومفيش ربح">Selling with no profit</option><option value="Ads are expensive" data-ar="الإعلانات غالية">Ads are expensive</option><option value="Returns and delivery rate" data-ar="المرتجعات ونسبة التسليم">Returns and delivery rate</option><option value="Not sure where the problem is" data-ar="مش عارف المشكلة فين">Not sure where the problem is</option></select></label>
-          <label class="check full"><input type="checkbox" required /> <span data-ar="موافق إنكم تتواصلوا معايا بخصوص طلبي، حسب &lt;a href=&quot;privacy.html&quot; target=&quot;_blank&quot;&gt;سياسة الخصوصية&lt;/a&gt;.">I agree to be contacted about my request, per the <a href="privacy.html" target="_blank">privacy policy</a>.</span></label>
-          <button type="submit" class="btn btn-lg full" data-ar="التالي: اختار الميعاد ←">Next: pick a time →</button>
-        </form>
-
-        <div id="booking" class="panel" hidden>
-          <p class="step-note" id="bookingNote" data-ar="آخر خطوة: اختار الميعاد عشان طلبك يتأكد.">Last step: pick a time to confirm your request.</p>
-          <div id="calendlyBox"></div>
-          <p class="fine"><span data-ar="الكالندر مش ظاهر؟">Calendar not showing?</span> <a id="calendlyLink" href="https://calendly.com/ziadezzatb2b/30min" target="_blank" rel="noopener" data-ar="افتحه من هنا">Open it here</a></p>
-        </div>
-      </div>
-    </section>
-
-
     <section class="section" id="testimonials">
       <div class="container">
         <h2 data-ar="متاخدش كلامنا، اسمع منهم.">Don’t take our word for it. Hear it from them.</h2>
@@ -207,6 +153,66 @@
           </div>
         </div>
         <div class="center"><a href="#apply" class="btn" data-cta="testimonials" data-ar="احجز مكالمتك ←">Book your call →</a></div>
+      </div>
+    </section>
+
+    <section class="section alt" id="results">
+      <div class="container">
+        <h2 data-ar="أرقام من الداشبورد، مش كلام.">Numbers from the dashboard, not talk.</h2>
+        <p class="intro" data-ar="لقطات من Shopify لبراندات اشتغلنا معاها.">Shopify screenshots from brands we’ve worked with.</p>
+        <div class="grid g3">
+          <figure class="card shot"><a href="assets/results/r4.jpg" target="_blank"><img src="assets/results/r4.jpg" alt="EGP 3M in sales, May to September 2026" loading="lazy" width="900" height="640" /></a><figcaption><b data-ar="3 مليون جنيه">EGP 3M</b><span data-ar="مبيعات من مايو لـ 12 سبتمبر 2026">Sales, May to 12 Sep 2026</span></figcaption></figure>
+          <figure class="card shot"><a href="assets/results/r2.jpg" target="_blank"><img src="assets/results/r2.jpg" alt="EGP 1M and 523 orders in June" loading="lazy" width="900" height="640" /></a><figcaption><b data-ar="مليون جنيه · 523 أوردر">EGP 1M · 523 orders</b><span data-ar="يونيو، المبيعات +57%">June, sales +57%</span></figcaption></figure>
+          <figure class="card shot"><a href="assets/results/r6.jpg" target="_blank"><img src="assets/results/r6.jpg" alt="EGP 1.04M and 1,383 orders, October–November" loading="lazy" width="900" height="640" /></a><figcaption><b data-ar="1.04 مليون جنيه · 1,383 أوردر">EGP 1.04M · 1,383 orders</b><span data-ar="أكتوبر ونوفمبر، المبيعات +32%">October–November, sales +32%</span></figcaption></figure>
+          <figure class="card shot"><a href="assets/results/r1.jpg" target="_blank"><img src="assets/results/r1.jpg" alt="EGP 577K in August" loading="lazy" width="900" height="640" /></a><figcaption><b data-ar="577 ألف جنيه">EGP 577K</b><span data-ar="أغسطس، المبيعات +5%">August, sales +5%</span></figcaption></figure>
+          <figure class="card shot"><a href="assets/results/r3.jpg" target="_blank"><img src="assets/results/r3.jpg" alt="EGP 388K and 515 orders, May to September 2026" loading="lazy" width="900" height="640" /></a><figcaption><b data-ar="388 ألف جنيه · 515 أوردر">EGP 388K · 515 orders</b><span data-ar="من مايو لـ 13 سبتمبر 2026، الأوردرات +472%">May to 13 Sep 2026, orders +472%</span></figcaption></figure>
+          <figure class="card shot"><a href="assets/results/r5.jpg" target="_blank"><img src="assets/results/r5.jpg" alt="EGP 704K and 275 orders, October–November" loading="lazy" width="900" height="640" /></a><figcaption><b data-ar="704 ألف جنيه · 275 أوردر">EGP 704K · 275 orders</b><span data-ar="أكتوبر ونوفمبر، مبيعات ثابتة والأوردرات +19%">October–November, flat sales, orders +19%</span></figcaption></figure>
+        </div>
+        <p class="fine" data-ar="دي أرقام مبيعات مش صافي ربح، وكل بيزنس ونتيجته.">These are sales figures, not net profit. Results differ from business to business.</p>
+      </div>
+    </section>
+
+    <section class="section" id="fit">
+      <div class="container">
+        <h2 data-ar="إحنا مش لكل الناس.">We’re not for everyone.</h2>
+        <div class="grid g2">
+          <article class="card yes"><h3 data-ar="مناسبين ليك لو">We’re a fit if</h3><ul><li data-ar="عندك براند بيبيع فعلاً وواقف عند رقم">You have a brand that already sells and is stuck</li><li data-ar="عايز تعرف أرقامك وتاخد قرارك منها">You want to know your numbers and decide from them</li><li data-ar="مستعد توفر محتوى وتشتغل معانا على المتجر والعرض">You’ll provide content and work with us on the store and offer</li><li data-ar="بتفكر في براند يكمل، مش ضربة وخلاص">You’re building a brand to last, not a one-off hit</li></ul></article>
+          <article class="card no"><h3 data-ar="مش مناسبين لو">We’re not a fit if</h3><ul><li data-ar="عايز حد يطلق إعلانات وبس من غير ما يبص على الأرقام">You only want someone to launch ads without looking at numbers</li><li data-ar="مش ناوي تتابع أرقامك ولا التقارير">You won’t track your numbers or read the reports</li><li data-ar="معتمد على منتج واحد متقلد ومحروق">You rely on a single copied, burnt-out product</li><li data-ar="بتدور على وعد بمكسب سريع وسهل">You’re looking for a promise of quick, easy money</li></ul></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="steps">
+      <div class="container">
+        <h2 data-ar="هيحصل إيه بعد ما تقدّم؟">What happens after you apply?</h2>
+        <ol class="grid g3 steps">
+          <li class="card"><h3 data-ar="تجاوب على كام سؤال">Answer a few questions</h3><p data-ar="دقيقة واحدة عن البراند والمبيعات ومكان الزنقة.">One minute about your brand, sales and where you’re stuck.</p></li>
+          <li class="card"><h3 data-ar="تختار ميعاد">Pick a time</h3><p data-ar="مكالمة 30 دقيقة مجانية على الميعاد اللي يناسبك.">A free 30-minute call at a time that suits you.</p></li>
+          <li class="card"><h3 data-ar="نبص على وضعك">We look at where you are</h3><p data-ar="البراند فين النهارده، وفرصة النمو مستخبية فين.">Where the brand is today, and where the growth is hiding.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="apply">
+      <div class="container narrow">
+        <h2 data-ar="قدّم على مكالمتك المجانية.">Apply for your free call.</h2>
+
+        <form id="leadForm" class="panel fields">
+          <label><span data-ar="اسمك">Your name</span><input name="name" required autocomplete="name" /></label>
+          <label><span data-ar="رقم الواتساب">WhatsApp number</span><input name="phone" type="tel" required autocomplete="tel" inputmode="tel" pattern="\+?[0-9 ]{10,16}" title="Digits only, e.g. 01012345678" dir="ltr" /></label>
+          <label><span data-ar="اسم الحساب على إنستجرام">Instagram username</span><input name="handle" required dir="ltr" placeholder="@yourbrand" autocapitalize="none" autocorrect="off" spellcheck="false" /></label>
+          <label><span data-ar="المجال">Niche</span><select name="niche" required><option value="" data-ar="اختار">Choose</option><option value="Fashion" data-ar="فاشن">Fashion</option><option value="Food & beverage" data-ar="أكل ومشروبات">Food &amp; beverage</option><option value="Medical" data-ar="ميديكال">Medical</option><option value="Other" data-ar="مجال تاني">Other</option></select></label>
+          <label><span data-ar="مبيعاتك في الشهر (جنيه)">Monthly sales (EGP)</span><select name="sales" required><option value="" data-ar="اختار">Choose</option><option value="under_100k" data-ar="أقل من 100 ألف">Under 100K</option><option value="100k_500k" data-ar="من 100 لـ 500 ألف">100K – 500K</option><option value="500k_2m" data-ar="من 500 ألف لـ 2 مليون">500K – 2M</option><option value="over_2m" data-ar="أكتر من 2 مليون">Over 2M</option></select></label>
+          <label class="full"><span data-ar="أكبر حاجة موقفاك">Your biggest blocker</span><select name="problem" required><option value="" data-ar="اختار">Choose</option><option value="Sales are stuck" data-ar="المبيعات واقفة">Sales are stuck</option><option value="Selling with no profit" data-ar="بنبيع ومفيش ربح">Selling with no profit</option><option value="Ads are expensive" data-ar="الإعلانات غالية">Ads are expensive</option><option value="Returns and delivery rate" data-ar="المرتجعات ونسبة التسليم">Returns and delivery rate</option><option value="Not sure where the problem is" data-ar="مش عارف المشكلة فين">Not sure where the problem is</option></select></label>
+          <label class="check full"><input type="checkbox" required /> <span data-ar="موافق إنكم تتواصلوا معايا بخصوص طلبي، حسب &lt;a href=&quot;privacy.html&quot; target=&quot;_blank&quot;&gt;سياسة الخصوصية&lt;/a&gt;.">I agree to be contacted about my request, per the <a href="privacy.html" target="_blank">privacy policy</a>.</span></label>
+          <button type="submit" class="btn btn-lg full" data-ar="التالي: اختار الميعاد ←">Next: pick a time →</button>
+        </form>
+
+        <div id="booking" class="panel" hidden>
+          <p class="step-note" id="bookingNote" data-ar="آخر خطوة: اختار الميعاد عشان طلبك يتأكد.">Last step: pick a time to confirm your request.</p>
+          <div id="calendlyBox"></div>
+          <p class="fine"><span data-ar="الكالندر مش ظاهر؟">Calendar not showing?</span> <a id="calendlyLink" href="https://calendly.com/ziadezzatb2b/30min" target="_blank" rel="noopener" data-ar="افتحه من هنا">Open it here</a></p>
+        </div>
       </div>
     </section>
 

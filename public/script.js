@@ -316,3 +316,14 @@ setInterval(() => {
   ["touchstart", "click"].forEach((ev) => addEventListener(ev, play, { passive: true }));
   document.addEventListener("visibilitychange", () => !document.hidden && play());
 })();
+
+// Menu: open and close, and close after a pick, on an outside tap or on Escape
+(() => {
+  const btn = $("menuBtn"), list = $("menuList");
+  if (!btn || !list) return;
+  const set = (open) => { list.hidden = !open; btn.setAttribute("aria-expanded", String(open)); };
+  btn.addEventListener("click", () => set(list.hidden));
+  list.addEventListener("click", (e) => { if (e.target.closest("a")) set(false); });
+  document.addEventListener("click", (e) => { if (!list.hidden && !e.target.closest("#menuList, #menuBtn")) set(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
+})();
