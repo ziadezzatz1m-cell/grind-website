@@ -77,6 +77,8 @@ input:focus-visible, select:focus-visible, .btn:focus-visible, summary:focus-vis
 #calendlyBox.loading::before { content: "Loading the calendar…"; position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-weight: 700; background: var(--bg); border-radius: var(--radius); }
 [lang="ar"] #calendlyBox.loading::before { content: "بنحمّل الكالندر…"; }
 @media (max-width: 720px) {
+  #booking { padding: var(--s2) 0; border-radius: var(--radius); }
+  #booking .step-note { padding: 0 var(--s3); }
   #calendlyBox { min-height: 700px; }
   #calendlyBox iframe, #calendlyBox .calendly-inline-widget { height: 700px; }
 }

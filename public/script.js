@@ -214,6 +214,16 @@ const calendlyReady = new Promise((resolve) => {
 form.addEventListener("focusin", () => window.loadCalendly(), { once: true });
 setTimeout(() => window.loadCalendly && window.loadCalendly(), 4000); // or after a few idle seconds
 
+// Make the frame exactly as tall as the calendar, so there is only one scroll (the page's) and no cut-off times
+window.addEventListener("message", (e) => {
+  if (e.origin !== "https://calendly.com" || e.data?.event !== "calendly.page_height") return;
+  const h = Math.max(parseInt(e.data.payload?.height, 10) || 0, 0);
+  if (h < 300) return; // ignore the tiny sizes it reports while loading
+  const box = $("calendlyBox");
+  box.querySelectorAll("iframe, .calendly-inline-widget").forEach((n) => (n.style.height = h + "px"));
+  box.style.minHeight = "0";
+});
+
 window.addEventListener("message", (e) => {
   if (e.origin !== "https://calendly.com" || e.data?.event !== "calendly.event_scheduled") return;
   $("bookingNote").textContent = document.documentElement.lang === "ar" ? "تم الحجز. هتلاقي تفاصيل الميعاد على إيميلك." : "Booked. You’ll find the details in your email.";
