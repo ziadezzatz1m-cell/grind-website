@@ -159,6 +159,7 @@ form.addEventListener("submit", (e) => {
 });
 
 function openBooking(lead) {
+  window.loadCalendly();
   const url = new URL(CONFIG.calendlyUrl);
   url.searchParams.set("name", lead.name);
   // Calendly asks for these again, so fill them in: phone and Instagram. (Its email box is the only thing left to type.)
@@ -169,15 +170,49 @@ function openBooking(lead) {
   url.searchParams.set("primary_color", "0077b6");
   Object.entries(utm).forEach(([k, v]) => k.startsWith("utm_") && url.searchParams.set(k, v));
 
+  // Only the calendar: no event title block on top, no cookie banner, so the dates are on screen straight away
+  url.searchParams.set("hide_event_type_details", "1");
+  url.searchParams.set("hide_gdpr_banner", "1");
+
   form.hidden = true;
   $("booking").hidden = false;
   $("calendlyLink").href = url.href;
-  $("apply").scrollIntoView();
+  $("booking").scrollIntoView();
 
-  const init = () => Calendly.initInlineWidget({ url: url.href, parentElement: $("calendlyBox") });
-  if (window.Calendly) return init();
-  addScript("https://assets.calendly.com/assets/external/widget.js").onload = init;
+  const box = $("calendlyBox");
+  box.classList.add("loading");
+  const init = () => {
+    Calendly.initInlineWidget({ url: url.href, parentElement: box });
+    // Take the "loading" placeholder away as soon as the calendar frame has arrived
+    const attach = (frame) => {
+      frame.addEventListener("load", () => box.classList.remove("loading"));
+      setTimeout(() => box.classList.remove("loading"), 6000);
+    };
+    const frame = box.querySelector("iframe");
+    if (frame) return attach(frame);
+    const watch = new MutationObserver(() => {
+      const f = box.querySelector("iframe");
+      if (!f) return;
+      watch.disconnect();
+      attach(f);
+    });
+    watch.observe(box, { childList: true, subtree: true });
+  };
+  calendlyReady.then(init);
 }
+
+// Start downloading Calendly's script as soon as the visitor touches the form, so it is ready when they finish
+const calendlyReady = new Promise((resolve) => {
+  window.loadCalendly = () => {
+    if (window.Calendly) return resolve();
+    if (document.getElementById("calendlyScript")) return;
+    const el = addScript("https://assets.calendly.com/assets/external/widget.js");
+    el.id = "calendlyScript";
+    el.onload = resolve;
+  };
+});
+form.addEventListener("focusin", () => window.loadCalendly(), { once: true });
+setTimeout(() => window.loadCalendly && window.loadCalendly(), 4000); // or after a few idle seconds
 
 window.addEventListener("message", (e) => {
   if (e.origin !== "https://calendly.com" || e.data?.event !== "calendly.event_scheduled") return;
