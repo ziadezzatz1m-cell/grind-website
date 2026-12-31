@@ -70,7 +70,11 @@
       <div class="container narrow">
         <h2 data-ar="بنعمل إيه، وإزاي؟">What we do, and how.</h2>
         <p class="intro" data-ar="اتفرج على الفيديو عن الاستراتيجية بتاعتنا.">Watch the video about our strategy.</p>
-        <div class="how-video" dir="ltr"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DdFgRM0I4Fw/" data-instgrm-version="14"><a href="https://www.instagram.com/p/DdFgRM0I4Fw/" target="_blank" rel="noopener" data-ar="شوف على إنستجرام">Watch on Instagram</a></blockquote></div>
+        <div class="how-video" dir="ltr"><div class="video-item">
+            <video src="assets/strategy.mp4#t=0.5" preload="metadata" playsinline controls></video>
+            <button class="play-btn" aria-label="Play video">▶</button>
+            <button type="button" class="speed-btn" aria-label="Playback speed">1×</button>
+          </div></div>
       </div>
     </section>
 
@@ -180,12 +184,25 @@
         <h2 data-ar="متاخدش كلامنا، اسمع منهم.">Don’t take our word for it. Hear it from them.</h2>
         <div class="reviews" id="reviews" dir="ltr">
           <div class="review video-item">
-            <video src="assets/testimonials/client-video-1.mp4" poster="assets/testimonials/client-video-1.jpg" preload="none" playsinline controls></video>
+            <video src="assets/testimonials/client-video-1.mp4#t=0.5" poster="assets/testimonials/client-video-1.jpg" preload="none" playsinline controls></video>
             <button class="play-btn" aria-label="Play video">▶</button>
+            <button type="button" class="speed-btn" aria-label="Playback speed">1×</button>
           </div>
-          <div class="review"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DatYA_2oAbJ/" data-instgrm-version="14"><a href="https://www.instagram.com/p/DatYA_2oAbJ/" target="_blank" rel="noopener" data-ar="شوف على إنستجرام">Watch on Instagram</a></blockquote></div>
-          <div class="review"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DYAYuypoCzw/" data-instgrm-version="14"><a href="https://www.instagram.com/p/DYAYuypoCzw/" target="_blank" rel="noopener" data-ar="شوف على إنستجرام">Watch on Instagram</a></blockquote></div>
-          <div class="review"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DYIbdo4IWS2/" data-instgrm-version="14"><a href="https://www.instagram.com/p/DYIbdo4IWS2/" target="_blank" rel="noopener" data-ar="شوف على إنستجرام">Watch on Instagram</a></blockquote></div>
+          <div class="review video-item">
+            <video src="assets/testimonials/client-video-2.mp4#t=0.5" preload="metadata" playsinline controls></video>
+            <button class="play-btn" aria-label="Play video">▶</button>
+            <button type="button" class="speed-btn" aria-label="Playback speed">1×</button>
+          </div>
+          <div class="review video-item">
+            <video src="assets/testimonials/client-video-3.mp4#t=0.5" preload="metadata" playsinline controls></video>
+            <button class="play-btn" aria-label="Play video">▶</button>
+            <button type="button" class="speed-btn" aria-label="Playback speed">1×</button>
+          </div>
+          <div class="review video-item">
+            <video src="assets/testimonials/client-video-4.mp4#t=0.5" preload="metadata" playsinline controls></video>
+            <button class="play-btn" aria-label="Play video">▶</button>
+            <button type="button" class="speed-btn" aria-label="Playback speed">1×</button>
+          </div>
         </div>
         <div class="center"><a href="#apply" class="btn" data-cta="testimonials" data-ar="احجز مكالمتك ←">Book your call →</a></div>
       </div>
@@ -221,18 +238,6 @@
 
   <a href="#apply" class="float-cta" id="floatCta" data-cta="floating" data-ar="احجز مكالمتك المجانية">Book your free call</a>
 
-  <dialog id="emailPopup" class="popup" aria-labelledby="popupTitle">
-    <button type="button" class="popup-close" id="popupClose" aria-label="Close">×</button>
-    <h3 id="popupTitle" data-ar="قبل ما تبدأ… سيب لنا بياناتك">Before you start… leave us your details</h3>
-    <p data-ar="عشان نقدر نتواصل معاك بخصوص نمو البراند بتاعك.">So we can reach you about growing your brand.</p>
-    <form id="popupForm">
-      <input type="email" name="email" required autocomplete="email" placeholder="name@example.com" aria-label="Email" dir="ltr" />
-      <input type="tel" name="phone" required autocomplete="tel" inputmode="tel" pattern="\+?[0-9 ]{10,16}" title="Digits only, e.g. 01012345678" placeholder="01012345678" aria-label="Phone number" dir="ltr" />
-      <button type="submit" class="btn" data-ar="ابعت">Send</button>
-    </form>
-    <small data-ar="بإرسال بياناتك إنت موافق على &lt;a href=&quot;privacy.html&quot; target=&quot;_blank&quot;&gt;سياسة الخصوصية&lt;/a&gt;.">By sending your details you agree to the <a href="privacy.html" target="_blank">privacy policy</a>.</small>
-    <button type="button" class="lang-toggle" lang="ar">العربية</button>
-  </dialog>
 
   <script src="script.js"></script>
 </body>

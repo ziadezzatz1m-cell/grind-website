@@ -7,7 +7,7 @@
     [document, "title", "Grind — بتبيع ومش عارف بتكسب ولا لأ؟"],
   ];
   const enTitle = document.title;
-  const attrs = [...document.querySelectorAll("#popupForm [aria-label], #popupClose, .play-btn, .brands, [pattern]")];
+  const attrs = [...document.querySelectorAll(".play-btn, .brands, [pattern]")];
   const AR = { "Email": "الإيميل", "Phone number": "رقم التليفون", "Close": "اقفل", "Play video": "شغّل الفيديو", "Brands we’ve worked with": "براندات اشتغلنا معاها", "Digits only, e.g. 01012345678": "اكتب الرقم بالأرقام، زي 01012345678" };
   const set = (lang) => {
     const ar = lang === "ar";
@@ -160,7 +160,6 @@ function openBooking(lead) {
   const note = `Brand: ${lead.brand} | ${lead.link} | ${lead.niche} | Sales: ${salesLabel} | Problem: ${lead.problem} | WhatsApp: ${lead.phone}`;
   const url = new URL(CONFIG.calendlyUrl);
   url.searchParams.set("name", lead.name);
-  if (recall("grind_email")) url.searchParams.set("email", recall("grind_email"));
   url.searchParams.set("a1", note);
   url.searchParams.set("primary_color", "0077b6");
   Object.entries(utm).forEach(([k, v]) => k.startsWith("utm_") && url.searchParams.set(k, v));
@@ -193,17 +192,24 @@ window.addEventListener("message", (e) => {
 
 // ---------- Testimonials ----------
 const reviews = $("reviews");
-new IntersectionObserver((entries, observer) => {
-  if (!entries[0].isIntersecting) return;
-  observer.disconnect();
-  addScript("https://www.instagram.com/embed.js");
-}, { rootMargin: "800px 0px" }).observe(document.getElementById("how"));
-
-const videoItem = reviews.querySelector(".video-item");
-const video = videoItem.querySelector("video");
-videoItem.querySelector(".play-btn").addEventListener("click", () => video.play());
-video.addEventListener("play", () => videoItem.classList.add("playing"));
-video.addEventListener("play", () => track("testimonial_video_play"), { once: true });
+// Every video: play button, speed button (1× → 1.25× → 1.5× → 2× → 0.75×), only one plays at a time
+const SPEEDS = [1, 1.25, 1.5, 2, 0.75];
+const videos = [...document.querySelectorAll(".video-item video")];
+document.querySelectorAll(".video-item").forEach((item) => {
+  const video = item.querySelector("video");
+  const speedBtn = item.querySelector(".speed-btn");
+  item.querySelector(".play-btn").addEventListener("click", () => video.play());
+  video.addEventListener("play", () => {
+    item.classList.add("playing");
+    videos.forEach((o) => o !== video && o.pause());
+  });
+  video.addEventListener("play", () => track("testimonial_video_play"), { once: true });
+  speedBtn.addEventListener("click", () => {
+    const next = SPEEDS[(SPEEDS.indexOf(video.playbackRate) + 1) % SPEEDS.length];
+    video.playbackRate = next;
+    speedBtn.textContent = next + "×";
+  });
+});
 
 // Slides on its own, pauses while someone is interacting
 let pausedUntil = 0;
@@ -213,46 +219,11 @@ let reviewsInView = false;
 );
 new IntersectionObserver((e) => (reviewsInView = e[0].isIntersecting), { threshold: 0.3 }).observe(reviews);
 setInterval(() => {
-  const busy = document.activeElement?.tagName === "IFRAME" || !video.paused || Date.now() < pausedUntil;
+  const busy = document.activeElement?.tagName === "IFRAME" || videos.some((v) => !v.paused) || Date.now() < pausedUntil;
   if (!reviewsInView || document.hidden || busy) return;
   const atEnd = reviews.scrollLeft + reviews.clientWidth >= reviews.scrollWidth - 4;
   reviews.scrollTo({ left: atEnd ? 0 : reviews.scrollLeft + reviews.firstElementChild.offsetWidth + 16 });
 }, 3500);
-
-// ---------- Email popup: once per visitor, on arrival ----------
-const popup = $("emailPopup");
-const remember = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
-const recall = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
-
-// No popup until there is somewhere to save what people type in it
-if (CONFIG.leadEndpoint && !recall("grind_popup_done")) {
-  setTimeout(() => {
-    // Don't interrupt someone who already started the application
-    if (form.hidden || form.contains(document.activeElement)) return;
-    popup.showModal();
-    track("popup_view");
-  }, 1200);
-}
-popup.addEventListener("close", () => remember("grind_popup_done", "1"));
-$("popupClose").addEventListener("click", () => popup.close());
-popup.addEventListener("click", (e) => e.target === popup && popup.close()); // click outside
-$("popupForm").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const { email, phone } = Object.fromEntries(new FormData(e.target));
-  if (!form.elements.phone.value) form.elements.phone.value = phone;
-  remember("grind_email", email);
-  if (CONFIG.leadEndpoint) {
-    fetch(CONFIG.leadEndpoint, {
-      method: "POST",
-      mode: "no-cors",
-      keepalive: true,
-      headers: { "Content-Type": "text/plain" },
-      body: JSON.stringify({ type: "popup_lead", email, phone, ...utm, submittedAt: new Date().toISOString() }),
-    }).catch(() => {});
-  }
-  track("popup_lead");
-  popup.close();
-});
 
 // Visit counter for the CRM funnel: a random id per browser, no personal data.
 // "engaged" = scrolled past the top, stayed 20 seconds, or clicked a call button.

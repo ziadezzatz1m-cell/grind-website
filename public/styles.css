@@ -84,6 +84,7 @@ input:focus-visible, select:focus-visible, .btn:focus-visible, summary:focus-vis
 .review blockquote.instagram-media { min-height: 420px; display: grid; place-items: center; margin: 0 !important; min-width: 0 !important; width: 100% !important; border: 0 !important; box-shadow: none !important; }
 .play-btn { position: absolute; inset: 50% auto auto 50%; width: 72px; height: 72px; margin: -36px 0 0 -36px; border: 0; border-radius: var(--radius); background: var(--accent); color: #fff; font-size: 24px; cursor: pointer; }
 .playing .play-btn { display: none; }
+.speed-btn { position: absolute; top: var(--s2); right: var(--s2); min-width: 48px; min-height: 40px; padding: 0 var(--s2); border: 0; border-radius: var(--radius); background: rgba(18, 18, 18, .7); color: #fff; font: 700 14px "Cairo", sans-serif; cursor: pointer; }
 
 details { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s3) var(--s4); margin-bottom: var(--s2); }
 summary { font-weight: 800; cursor: pointer; }
@@ -128,7 +129,9 @@ details p { color: var(--muted); margin-top: var(--s2); }
 .nav-inner .btn { order: 2; }
 .popup .lang-toggle { position: absolute; top: var(--s3); right: var(--s3); font-size: 12px; padding: var(--s1) var(--s2); }
 .lang-fixed { position: fixed; top: var(--s3); left: var(--s3); z-index: 30; }
-.how-video { max-width: 420px; margin: 0 auto; min-height: 420px; }
+.how-video { max-width: 360px; margin: 0 auto; }
+.how-video .video-item { position: relative; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+.how-video video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: var(--ink); }
 .how-video .instagram-media { width: 100% !important; min-width: 0 !important; margin: 0 auto !important; }
 .slogan { font-weight: 800; font-size: clamp(19px, 2.6vw, 27px); margin: var(--s1) 0 var(--s3); }
 
